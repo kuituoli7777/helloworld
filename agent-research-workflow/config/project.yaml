@@ -1,0 +1,86 @@
+project:
+  name: agent-research-workflow
+  version: 0.1.0
+  language: zh-CN
+  timezone: Asia/Shanghai
+  created_date: 2026-05-25
+
+research:
+  direction: ""
+  keywords: []
+  seed_papers: []
+  target_fields: []
+  time_window:
+    start_year: 2019
+    end_year: 2026
+  preferred_article_types:
+    - review
+    - research article
+    - conference paper
+    - preprint
+
+workflow:
+  current_stage: scaffold
+  stages:
+    - search_papers
+    - download_open_papers
+    - parse_and_summarize
+    - build_gap_matrix
+    - approve_research_question
+    - design_experiment
+    - approve_experiment_plan
+    - run_simulation
+    - analyze_results
+    - write_report_and_draft
+  approval_gates:
+    after_gap_matrix:
+      file: reports/gap_matrix.md
+      required: true
+      instruction: "Stop and wait for user selection of the research question."
+    after_experiment_plan:
+      file: reports/experiment_plan.md
+      required: true
+      instruction: "Stop and wait for user approval before simulation."
+    before_simulation:
+      required: true
+      instruction: "Show parameters, command, input files, software versions, and estimated runtime before execution."
+
+evidence_policy:
+  no_paywall_bypass: true
+  allowed_pdf_sources:
+    - open_access_publisher_pdf
+    - arxiv
+    - author_public_version
+    - institutional_repository
+    - user_provided_with_permission
+  required_paper_metadata:
+    - title
+    - authors
+    - year
+    - doi_or_url
+    - source
+    - download_time
+  parsed_paper_fields:
+    - title
+    - year
+    - authors
+    - doi_or_url
+    - research_problem
+    - method
+    - data_or_simulation
+    - main_results
+    - limitations
+    - possible_gap
+  gap_rule:
+    minimum_evidence_papers: 2
+    insufficient_evidence_label: "requires_human_review"
+  manuscript_rule: "Use only saved literature evidence and saved experiment results. Do not invent citations, data, or conclusions."
+
+outputs:
+  raw_papers_dir: data/raw_papers
+  parsed_papers_dir: data/parsed_papers
+  simulations_dir: data/simulations
+  processed_dir: data/processed
+  figures_dir: data/figures
+  reports_dir: reports
+  logs_dir: logs

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sales-agent"
+version = "0.1.0"
+description = "A reviewable AI agent workflow for product research, sales copy, editable decks, and video generation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.7",
+  "python-pptx>=0.6.23",
+  "PyYAML>=6.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+sales-agent = "sales_agent.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["sales_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "sales_agent/skills"]
+pythonpath = ["."]

@@ -1,0 +1,48 @@
+product_name: "示例降噪耳机"
+product_category: "consumer_electronics"
+target_audience: "通勤、办公和学习场景中关注降噪和续航的用户"
+region: "CN"
+reference_urls:
+  - "https://example.com/product/noise-cancelling-headphones"
+reference_texts:
+  - |
+    示例降噪耳机参考资料：
+    价格：599-799元。
+    芯片：自研降噪芯片 X1。
+    屏幕：耳机产品无屏幕。
+    摄像头：耳机产品无摄像头。
+    电池：单次续航 8 小时，配合充电盒约 32 小时。
+    充电：支持 10W 有线充电。
+    重量：单耳 5g。
+    存储：耳机产品无存储容量。
+    亮点：适合通勤、办公和学习场景，支持主动降噪和通透模式。
+    不足：不适合对无损音频和专业监听有强需求的用户。
+competitor_names:
+  - "竞品 A"
+  - "竞品 B"
+writing:
+  style: "comparison_decision"
+  platform: "short_video"
+  duration_seconds: 90
+  cta_strength: "medium"
+deck:
+  theme: "clean_tech"
+  aspect_ratio: "9:16"
+  slide_count: 9
+video:
+  voice_style: "natural_female"
+  duration_seconds: 90
+  fps: 24
+  narration_path:
+  background_music:
+llm:
+  provider: "mock"
+  model: "mock"
+style: "comparison_decision"
+platform: "short_video"
+duration_seconds: 90
+cta_strength: "medium"
+aspect_ratio: "9:16"
+slide_count: 8
+theme: "clean_tech"
+voice_style: "natural_female"

@@ -1,0 +1,91 @@
+source_policy:
+  no_paywall_bypass: true
+  allowed_downloads:
+    - open_access
+    - arxiv
+    - author_public_version
+    - institutional_repository
+    - user_provided_with_permission
+  blocked_downloads:
+    - paywalled_publisher_pdf_without_permission
+    - shadow_library
+    - credential_bypass
+    - session_cookie_scraping
+
+primary_tools:
+  paper_search_mcp:
+    enabled: true
+    purpose:
+      - multi_source_search
+      - open_pdf_discovery
+      - open_pdf_download
+      - full_text_reading
+    status: pending_install_or_connection
+  semantic_scholar_mcp:
+    enabled: true
+    purpose:
+      - citation_network
+      - related_papers
+      - bibtex
+      - metadata_enrichment
+    status: pending_install_or_connection
+  scientific_agent_skills:
+    enabled: true
+    install_policy: "Install only a few skills relevant to the confirmed research direction."
+    status: pending_research_direction
+
+search_sources:
+  semantic_scholar:
+    enabled: true
+    use_for:
+      - metadata
+      - citation_count
+      - references
+      - citations
+      - related_papers
+      - bibtex
+  arxiv:
+    enabled: true
+    use_for:
+      - preprints
+      - open_pdf
+  crossref:
+    enabled: true
+    use_for:
+      - doi_lookup
+      - publisher_metadata
+  openalex:
+    enabled: true
+    use_for:
+      - open_access_status
+      - institution_and_topic_metadata
+  unpaywall:
+    enabled: true
+    use_for:
+      - legal_open_access_location
+      - repository_pdf
+  pubmed:
+    enabled: false
+    use_for:
+      - biomedical_literature
+  core:
+    enabled: false
+    use_for:
+      - repository_versions
+
+manual_retrieval_queue:
+  output_file: reports/manual_download_queue.md
+  required_fields:
+    - title
+    - authors
+    - year
+    - doi_or_url
+    - source
+    - reason_not_downloaded
+    - suggested_manual_action
+
+logging:
+  paper_sources_log: logs/paper_sources.log
+  agent_actions_log: logs/agent_actions.log
+  approvals_log: logs/approvals.log
+  simulation_runs_log: logs/simulation_runs.log

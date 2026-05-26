@@ -1,0 +1,56 @@
+product:
+  name: "小米17 Max"
+  category: "smartphone"
+  region: "CN"
+  target_audience: "喜欢大屏，喜欢拍照的用户"
+  reference_urls: []
+  competitor_names:
+    - "竞品 A"
+    - "竞品 B"
+
+research:
+  mode: "mock"
+  require_sources: true
+  mark_unknown_when_no_source: true
+
+writing:
+  style: "rational_review"
+  platform: "short_video"
+  duration_seconds: 180
+  cta_strength: "medium"
+  avoid_words:
+    - "最强"
+    - "第一"
+    - "全网最低"
+    - "百分百"
+    - "永久有效"
+    - "闭眼买"
+
+deck:
+  theme: "clean_tech"
+  aspect_ratio: "9:16"
+  slide_count: 9
+  include_speaker_notes: true
+
+video:
+  aspect_ratio: "9:16"
+  fps: 30
+  resolution:
+    width: 1080
+    height: 1920
+  voice:
+    provider: "mock"
+    style: "natural"
+  subtitles:
+    enabled: true
+    max_chars_per_line: 18
+  background_music:
+    enabled: false
+
+quality:
+  fail_on_missing_core_files: true
+  require_human_review: true
+
+llm:
+  provider: "mock"
+  model: "mock"

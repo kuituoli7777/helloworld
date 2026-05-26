@@ -1,0 +1,27 @@
+experiment:
+  status: pending_research_question
+  research_question: ""
+  hypothesis: ""
+  simulation_type: ""
+  software:
+    name: ""
+    version_command: ""
+  inputs:
+    directory: data/simulations/inputs
+    files: []
+  parameters: {}
+  command:
+    preview_required: true
+    run: ""
+  estimated_runtime: ""
+  outputs:
+    directory: data/simulations/outputs
+    expected_files: []
+  logging:
+    run_log: logs/simulation_runs.log
+
+rules:
+  require_user_approval_before_design: true
+  require_user_approval_before_run: true
+  save_inputs_outputs_logs_parameters_versions: true
+  do_not_run_if_research_question_empty: true
